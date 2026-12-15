@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_screen">#F8F9FA</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="border_light">#E5E7EB</color>
+    <color name="primary_blue">#4A55A2</color>
+    <color name="primary_blue_light">#EEF0FF</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="progress_green">#10B981</color>
+
+    <color name="badge_new_bg">#E0E7FF</color>
+    <color name="badge_new_text">#3730A3</color>
+    <color name="badge_rev_bg">#FEF3C7</color>
+    <color name="badge_rev_text">#92400E</color>
+    <color name="badge_ass_bg">#DCFCE7</color>
+    <color name="badge_ass_text">#166534</color>
+</resources>
