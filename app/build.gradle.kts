@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.studyplanner2"
+    namespace = "com.example.studyplanner"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.studyplanner2"
+        applicationId = "com.example.studyplanner"
         minSdk = 24
         targetSdk = 35
         versionCode = 1

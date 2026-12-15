@@ -1,4 +1,4 @@
-package com.example.studyplanner2.data.model
+package com.example.studyplanner.data.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

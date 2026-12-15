@@ -1,11 +1,11 @@
-package com.example.studyplanner2.data.local
+package com.example.studyplanner.data.local
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.example.studyplanner2.data.model.ExamCountdown
-import com.example.studyplanner2.data.model.StudySession
+import com.example.studyplanner.data.model.ExamCountdown
+import com.example.studyplanner.data.model.StudySession
 
 @Database(entities = [StudySession::class, ExamCountdown::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {

@@ -1,9 +1,9 @@
-package com.example.studyplanner2.data.local
+package com.example.studyplanner.data.local
 
 import androidx.lifecycle.LiveData
 import androidx.room.*
-import com.example.studyplanner2.data.model.ExamCountdown
-import com.example.studyplanner2.data.model.StudySession
+import com.example.studyplanner.data.model.ExamCountdown
+import com.example.studyplanner.data.model.StudySession
 
 @Dao
 interface StudyDao {

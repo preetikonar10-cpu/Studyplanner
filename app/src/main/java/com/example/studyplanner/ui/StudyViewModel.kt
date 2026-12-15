@@ -1,11 +1,11 @@
-package com.example.studyplanner2.ui
+package com.example.studyplanner.ui
 
 import android.app.Application
 import androidx.lifecycle.*
-import com.example.studyplanner2.data.local.AppDatabase
-import com.example.studyplanner2.data.model.ExamCountdown
-import com.example.studyplanner2.data.model.StudySession
-import com.example.studyplanner2.data.repository.StudyRepository
+import com.example.studyplanner.data.local.AppDatabase
+import com.example.studyplanner.data.model.ExamCountdown
+import com.example.studyplanner.data.model.StudySession
+import com.example.studyplanner.data.repository.StudyRepository
 import kotlinx.coroutines.launch
 
 class StudyViewModel(application: Application) : AndroidViewModel(application) {

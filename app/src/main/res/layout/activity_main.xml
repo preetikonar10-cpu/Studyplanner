@@ -4,7 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_screen"
-    android:padding="20dp">
+    android:fitsSystemWindows="true"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="16dp">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
@@ -25,22 +28,24 @@
                 android:id="@+id/tvCurrentDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.06"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.08"
                 android:text="TUESDAY, 8 DECEMBER"
                 android:textColor="@color/text_secondary"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:textSize="11sp" />
 
             <TextView
                 android:id="@+id/tvGreeting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:fontFamily="serif"
                 android:text="Good morning, Trisha"
                 android:textColor="@color/text_primary"
-                android:textSize="22sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
+            <!-- Exam Countdown Card -->
             <LinearLayout
                 android:id="@+id/cardCountdown"
                 android:layout_width="match_parent"
@@ -49,21 +54,24 @@
                 android:background="@drawable/bg_card"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="16dp">
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="16dp">
 
                 <TextView
                     android:id="@+id/tvDaysLeft"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="serif"
+                    android:includeFontPadding="false"
                     android:text="5"
                     android:textColor="@color/primary_blue"
-                    android:textSize="34sp"
+                    android:textSize="42sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="18dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -71,6 +79,7 @@
                         android:id="@+id/tvExamTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="days until your Maths exam"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp"
@@ -80,20 +89,24 @@
                         android:id="@+id/tvExamDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="sans-serif"
                         android:text="Sunday, 13 December"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvWeekDays"
+            <!-- 7-Day Circular/Capsule Strip -->
+            <LinearLayout
+                android:id="@+id/llWeekDays"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:clipToPadding="false" />
+                android:orientation="horizontal"
+                android:weightSum="7" />
 
+            <!-- Today's Goal Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -111,6 +124,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="sans-serif"
                         android:text="Today's goal"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
@@ -119,6 +133,7 @@
                         android:id="@+id/tvGoalProgress"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="1 of 3 hours completed"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
@@ -133,14 +148,17 @@
                     android:layout_marginTop="10dp"
                     android:max="100"
                     android:progress="33"
+                    android:progressBackgroundTint="@color/border_light"
                     android:progressTint="@color/progress_green" />
             </LinearLayout>
 
+            <!-- Today's Sessions Header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="12dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="Today's sessions"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
@@ -159,12 +177,13 @@
         android:layout_width="0dp"
         android:layout_height="54dp"
         android:backgroundTint="@color/primary_blue"
+        android:fontFamily="sans-serif-medium"
         android:text="+ Add Study Session"
         android:textAllCaps="false"
         android:textColor="@color/card_white"
         android:textSize="15sp"
         android:textStyle="bold"
-        app:cornerRadius="14dp"
+        app:cornerRadius="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

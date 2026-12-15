@@ -1,13 +1,13 @@
-package com.example.studyplanner2.ui
+package com.example.studyplanner.ui
 
 import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.example.studyplanner2.R
-import com.example.studyplanner2.data.model.StudySession
-import com.example.studyplanner2.databinding.ItemStudySessionBinding
+import com.example.studyplanner.R
+import com.example.studyplanner.data.model.StudySession
+import com.example.studyplanner.databinding.ItemStudySessionBinding
 
 class SessionAdapter(
     private val onToggleComplete: (StudySession) -> Unit

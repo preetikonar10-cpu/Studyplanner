@@ -1,13 +1,16 @@
-package com.example.studyplanner2.ui
+package com.example.studyplanner.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.studyplanner2.databinding.ActivityMainBinding
+import com.example.studyplanner.R
+import com.example.studyplanner.databinding.ActivityMainBinding
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
@@ -22,13 +25,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val pad = (20 * resources.displayMetrics.density).toInt()
-            v.setPadding(pad, bars.top + pad / 2, pad, bars.bottom + pad / 2)
-            insets
-        }
 
         setupHeaderAndWeekStrip()
         setupSessionList()
@@ -53,28 +49,54 @@ class MainActivity : AppCompatActivity() {
         val keyFmt = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
         val todayKey = keyFmt.format(today.time)
 
-        val weekDays = mutableListOf<DayItem>()
+        binding.llWeekDays.removeAllViews()
+        val density = resources.displayMetrics.density
+        val gapPx = (4 * density).toInt()
+        val heightPx = (68 * density).toInt()
+
+        val pillViews = mutableListOf<View>()
+        val dayNumViews = mutableListOf<TextView>()
+        val dateKeys = mutableListOf<String>()
         var todayIndex = 0
+
         for (i in 0 until 7) {
             val key = keyFmt.format(cal.time)
             if (key == todayKey) todayIndex = i
-            weekDays.add(
-                DayItem(
-                    dayName = dayNameFmt.format(cal.time),
-                    dayNumber = dayNumFmt.format(cal.time),
-                    dateKey = key
-                )
-            )
+            dateKeys.add(key)
+
+            val itemView = layoutInflater.inflate(R.layout.item_day, binding.llWeekDays, false)
+            val params = LinearLayout.LayoutParams(0, heightPx, 1f).apply {
+                if (i < 6) marginEnd = gapPx
+            }
+            itemView.layoutParams = params
+
+            val tvName = itemView.findViewById<TextView>(R.id.tvDayName)
+            val tvNum = itemView.findViewById<TextView>(R.id.tvDayNumber)
+            tvName.text = dayNameFmt.format(cal.time)
+            tvNum.text = dayNumFmt.format(cal.time)
+
+            pillViews.add(itemView)
+            dayNumViews.add(tvNum)
+            binding.llWeekDays.addView(itemView)
+
             cal.add(Calendar.DAY_OF_MONTH, 1)
         }
 
-        binding.rvWeekDays.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        binding.rvWeekDays.adapter = WeekCalendarAdapter(weekDays, todayIndex) { selectedDay ->
-            viewModel.selectDate(selectedDay.dateKey)
+        fun highlightDay(selectedIdx: Int) {
+            for (idx in 0 until 7) {
+                val selected = idx == selectedIdx
+                pillViews[idx].isSelected = selected
+                val colorRes = if (selected) R.color.primary_blue else R.color.text_primary
+                dayNumViews[idx].setTextColor(ContextCompat.getColor(this, colorRes))
+            }
+            viewModel.selectDate(dateKeys[selectedIdx])
         }
 
-        viewModel.selectDate(weekDays[todayIndex].dateKey)
+        for (i in 0 until 7) {
+            pillViews[i].setOnClickListener { highlightDay(i) }
+        }
+
+        highlightDay(todayIndex)
     }
 
     private fun setupSessionList() {

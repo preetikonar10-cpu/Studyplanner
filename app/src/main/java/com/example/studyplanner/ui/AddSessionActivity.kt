@@ -1,4 +1,4 @@
-package com.example.studyplanner2.ui
+package com.example.studyplanner.ui
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -11,10 +11,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.studyplanner2.R
-import com.example.studyplanner2.data.model.ExamCountdown
-import com.example.studyplanner2.data.model.StudySession
-import com.example.studyplanner2.databinding.ActivityAddSessionBinding
+import com.example.studyplanner.R
+import com.example.studyplanner.data.model.ExamCountdown
+import com.example.studyplanner.data.model.StudySession
+import com.example.studyplanner.databinding.ActivityAddSessionBinding
 import java.text.SimpleDateFormat
 import java.util.*
 

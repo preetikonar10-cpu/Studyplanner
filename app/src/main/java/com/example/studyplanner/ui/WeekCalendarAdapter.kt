@@ -1,11 +1,11 @@
-package com.example.studyplanner2.ui
+package com.example.studyplanner.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.example.studyplanner2.R
-import com.example.studyplanner2.databinding.ItemDayBinding
+import com.example.studyplanner.R
+import com.example.studyplanner.databinding.ItemDayBinding
 
 data class DayItem(
     val dayName: String,
@@ -26,14 +26,15 @@ class WeekCalendarAdapter(
         val binding = ItemDayBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
-        val totalSpacingPx = (6 * 6 * parent.context.resources.displayMetrics.density).toInt()
-        val itemWidth = (parent.measuredWidth - totalSpacingPx) / 7
-        if (itemWidth > 0) {
+        val density = parent.context.resources.displayMetrics.density
+        val gapPx = (5 * density).toInt()
+        val availableWidth = parent.measuredWidth - (gapPx * 6)
+        if (availableWidth > 0) {
             binding.root.layoutParams = RecyclerView.LayoutParams(
-                itemWidth,
-                binding.root.layoutParams.height
+                availableWidth / 7,
+                (64 * density).toInt()
             ).apply {
-                marginEnd = (6 * parent.context.resources.displayMetrics.density).toInt()
+                marginEnd = gapPx
             }
         }
         return DayViewHolder(binding)

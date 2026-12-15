@@ -1,9 +1,9 @@
-package com.example.studyplanner2.data.repository
+package com.example.studyplanner.data.repository
 
 import androidx.lifecycle.LiveData
-import com.example.studyplanner2.data.local.StudyDao
-import com.example.studyplanner2.data.model.ExamCountdown
-import com.example.studyplanner2.data.model.StudySession
+import com.example.studyplanner.data.local.StudyDao
+import com.example.studyplanner.data.model.ExamCountdown
+import com.example.studyplanner.data.model.StudySession
 
 class StudyRepository(private val dao: StudyDao) {
     val examCountdown: LiveData<ExamCountdown?> = dao.getExamCountdown()
