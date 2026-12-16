@@ -1,15 +1,17 @@
 package com.example.studyplanner.ui
 
 import android.content.Intent
+import android.graphics.Paint
 import android.os.Bundle
 import android.view.View
+import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.studyplanner.R
+import com.example.studyplanner.data.model.StudySession
 import com.example.studyplanner.databinding.ActivityMainBinding
 import java.text.SimpleDateFormat
 import java.util.*
@@ -19,7 +21,6 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val viewModel: StudyViewModel by viewModels()
-    private lateinit var sessionAdapter: SessionAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +28,6 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupHeaderAndWeekStrip()
-        setupSessionList()
         observeData()
 
         binding.btnAddSession.setOnClickListener {
@@ -99,18 +99,12 @@ class MainActivity : AppCompatActivity() {
         highlightDay(todayIndex)
     }
 
-    private fun setupSessionList() {
-        sessionAdapter = SessionAdapter { session ->
-            viewModel.toggleSessionComplete(session)
-        }
-        binding.rvSessions.layoutManager = LinearLayoutManager(this)
-        binding.rvSessions.adapter = sessionAdapter
-    }
-
     private fun observeData() {
         viewModel.sessionsForSelectedDate.observe(this) { sessions ->
-            sessionAdapter.submitList(sessions)
+            // 1. Show each study session card using a simple loop
+            showSessionsList(sessions)
 
+            // 2. Update Today's Goal progress bar
             val totalMins = sessions.sumOf { it.durationMinutes }
             val completedMins = sessions.filter { it.isCompleted }.sumOf { it.durationMinutes }
 
@@ -130,6 +124,56 @@ class MainActivity : AppCompatActivity() {
                 binding.tvExamTitle.text = "days until your ${countdown.subject} exam"
                 binding.tvExamDate.text = countdown.formattedDate
             }
+        }
+    }
+
+    private fun showSessionsList(sessions: List<StudySession>) {
+        // Clear old cards before drawing updated ones
+        binding.llSessions.removeAllViews()
+
+        for (session in sessions) {
+            val card = layoutInflater.inflate(R.layout.item_study_session, binding.llSessions, false)
+
+            val tvSubject = card.findViewById<TextView>(R.id.tvSubject)
+            val tvTypeBadge = card.findViewById<TextView>(R.id.tvTypeBadge)
+            val tvTopic = card.findViewById<TextView>(R.id.tvTopic)
+            val tvDuration = card.findViewById<TextView>(R.id.tvDuration)
+            val tvTimeRange = card.findViewById<TextView>(R.id.tvTimeRange)
+            val cbCompleted = card.findViewById<CheckBox>(R.id.cbCompleted)
+
+            tvSubject.text = session.subject.uppercase()
+            tvTopic.text = session.topic
+            tvDuration.text = "${session.durationMinutes} min"
+            tvTimeRange.text = session.timeRange
+            tvTypeBadge.text = session.type.uppercase()
+
+            when (session.type.uppercase()) {
+                "REVISION" -> {
+                    tvTypeBadge.backgroundTintList = ContextCompat.getColorStateList(this, R.color.badge_rev_bg)
+                    tvTypeBadge.setTextColor(ContextCompat.getColor(this, R.color.badge_rev_text))
+                }
+                "ASSIGNMENT" -> {
+                    tvTypeBadge.backgroundTintList = ContextCompat.getColorStateList(this, R.color.badge_ass_bg)
+                    tvTypeBadge.setTextColor(ContextCompat.getColor(this, R.color.badge_ass_text))
+                }
+                else -> {
+                    tvTypeBadge.backgroundTintList = ContextCompat.getColorStateList(this, R.color.badge_new_bg)
+                    tvTypeBadge.setTextColor(ContextCompat.getColor(this, R.color.badge_new_text))
+                }
+            }
+
+            cbCompleted.isChecked = session.isCompleted
+            if (session.isCompleted) {
+                tvTopic.paintFlags = tvTopic.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+                card.alpha = 0.65f
+            }
+
+            cbCompleted.setOnCheckedChangeListener { _, _ ->
+                viewModel.toggleSessionComplete(session)
+            }
+
+            // Add the card onto the screen
+            binding.llSessions.addView(card)
         }
     }
 
