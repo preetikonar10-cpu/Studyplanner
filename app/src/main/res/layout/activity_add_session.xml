@@ -73,6 +73,7 @@
                 android:inputType="textCapWords"
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
                 android:textSize="15sp" />
 
             <TextView
@@ -94,6 +95,7 @@
                 android:inputType="textCapSentences"
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
                 android:textSize="15sp" />
 
             <LinearLayout
@@ -280,6 +282,7 @@
                 android:hint="Select exam date"
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
                 android:textSize="14sp" />
 
             <TextView
@@ -296,13 +299,14 @@
         android:id="@+id/btnSavePlan"
         android:layout_width="0dp"
         android:layout_height="54dp"
-        android:backgroundTint="@color/primary_blue"
+        android:backgroundTint="#FF6C00"
+        android:fontFamily="sans-serif-medium"
         android:text="Save to Plan"
         android:textAllCaps="false"
-        android:textColor="@color/card_white"
+        android:textColor="#FFFFFF"
         android:textSize="15sp"
         android:textStyle="bold"
-        app:cornerRadius="16dp"
+        app:cornerRadius="50dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

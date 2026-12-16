@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Selected Day: Solid Dark Circle -->
+    <!-- Selected Day: Solid #FF6C00 Orange Circle -->
     <item android:state_selected="true">
         <shape android:shape="oval">
-            <solid android:color="#1C1917" />
+            <solid android:color="#FF6C00" />
         </shape>
     </item>
-    <!-- Exam Date: Orange/Terracotta Ring -->
+    <!-- Exam Date: #E8E8E8 Ring -->
     <item android:state_activated="true">
         <shape android:shape="oval">
             <solid android:color="@android:color/transparent" />
-            <stroke android:width="2dp" android:color="#C2410C" />
+            <stroke android:width="2dp" android:color="#E8E8E8" />
         </shape>
     </item>
-    <!-- Normal Day: Transparent -->
+    <!-- Normal Day -->
     <item>
         <shape android:shape="oval">
             <solid android:color="@android:color/transparent" />

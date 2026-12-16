@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Warm Cream Background & Cards -->
-    <color name="bg_screen">#FAF8F5</color>
-    <color name="card_white">#FFFFFF</color>
-    <color name="border_light">#E8E4DC</color>
+    <!-- Dark Theme Backgrounds & Cards -->
+    <color name="bg_screen">#000000</color>
+    <color name="card_white">#141414</color>
+    <color name="border_light">#E8E8E8</color>
 
-    <!-- Indigo Accent & Soft Selection -->
-    <color name="primary_blue">#4353A3</color>
-    <color name="primary_blue_light">#EEF0FB</color>
+    <!-- Vibrant Orange Accent & Soft Orange Selection -->
+    <color name="primary_blue">#FF6C00</color>
+    <color name="primary_blue_light">#2B1600</color>
 
-    <!-- Warm Charcoal & Taupe Text -->
-    <color name="text_primary">#1C1917</color>
-    <color name="text_secondary">#78716C</color>
-    <color name="progress_green">#16A34A</color>
+    <!-- White Primary, Grey Secondary & Green Success -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#7D7D7D</color>
+    <color name="progress_green">#00AE17</color>
 
-    <!-- Session Type Badges -->
-    <color name="badge_new_bg">#E6E9FA</color>
-    <color name="badge_new_text">#37438B</color>
-    <color name="badge_rev_bg">#FEF3C7</color>
-    <color name="badge_rev_text">#92400E</color>
-    <color name="badge_ass_bg">#DCFCE7</color>
-    <color name="badge_ass_text">#166534</color>
+    <!-- Session Type Badges (Dark Mode Friendly) -->
+    <color name="badge_new_bg">#2B1600</color>
+    <color name="badge_new_text">#FF6C00</color>
+    <color name="badge_rev_bg">#2A2108</color>
+    <color name="badge_rev_text">#FBBF24</color>
+    <color name="badge_ass_bg">#052E11</color>
+    <color name="badge_ass_text">#00AE17</color>
 </resources>

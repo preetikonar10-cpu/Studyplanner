@@ -45,6 +45,7 @@
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
+            <!-- Exam Countdown Card (Hidden until user sets an exam date) -->
             <LinearLayout
                 android:id="@+id/cardCountdown"
                 android:layout_width="match_parent"
@@ -97,6 +98,7 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- 7-Day Circular Strip -->
             <LinearLayout
                 android:id="@+id/llWeekDays"
                 android:layout_width="match_parent"
@@ -105,6 +107,7 @@
                 android:orientation="horizontal"
                 android:weightSum="7" />
 
+            <!-- Today's Goal Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -132,7 +135,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
-                        android:text="1 of 3 hours completed"
+                        android:text="0 of 0 hours completed"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -145,11 +148,12 @@
                     android:layout_height="8dp"
                     android:layout_marginTop="10dp"
                     android:max="100"
-                    android:progress="33"
-                    android:progressBackgroundTint="@color/border_light"
+                    android:progress="0"
+                    android:progressBackgroundTint="#333333"
                     android:progressTint="@color/progress_green" />
             </LinearLayout>
 
+            <!-- Today's Sessions Header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -161,6 +165,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Simple LinearLayout for Sessions -->
             <LinearLayout
                 android:id="@+id/llSessions"
                 android:layout_width="match_parent"
@@ -173,14 +178,14 @@
         android:id="@+id/btnAddSession"
         android:layout_width="0dp"
         android:layout_height="54dp"
-        android:backgroundTint="@color/primary_blue"
+        android:backgroundTint="#FF6C00"
         android:fontFamily="sans-serif-medium"
         android:text="+ Add Study Session"
         android:textAllCaps="false"
-        android:textColor="@color/card_white"
+        android:textColor="#FFFFFF"
         android:textSize="15sp"
         android:textStyle="bold"
-        app:cornerRadius="16dp"
+        app:cornerRadius="50dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
