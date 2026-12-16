@@ -1,6 +1,7 @@
 package com.example.studyplanner.ui
 
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.Paint
 import android.os.Bundle
 import android.view.View
@@ -21,6 +22,11 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private val viewModel: StudyViewModel by viewModels()
+
+    private val dayNumViews = mutableListOf<TextView>()
+    private val dateKeys = mutableListOf<String>()
+    private var selectedDayIndex = 0
+    private var examDateKey: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,61 +56,63 @@ class MainActivity : AppCompatActivity() {
         val todayKey = keyFmt.format(today.time)
 
         binding.llWeekDays.removeAllViews()
-        val density = resources.displayMetrics.density
-        val gapPx = (4 * density).toInt()
-        val heightPx = (68 * density).toInt()
-
-        val pillViews = mutableListOf<View>()
-        val dayNumViews = mutableListOf<TextView>()
-        val dateKeys = mutableListOf<String>()
-        var todayIndex = 0
+        dayNumViews.clear()
+        dateKeys.clear()
 
         for (i in 0 until 7) {
             val key = keyFmt.format(cal.time)
-            if (key == todayKey) todayIndex = i
+            if (key == todayKey) selectedDayIndex = i
             dateKeys.add(key)
 
             val itemView = layoutInflater.inflate(R.layout.item_day, binding.llWeekDays, false)
-            val params = LinearLayout.LayoutParams(0, heightPx, 1f).apply {
-                if (i < 6) marginEnd = gapPx
-            }
-            itemView.layoutParams = params
+            itemView.layoutParams = LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
 
             val tvName = itemView.findViewById<TextView>(R.id.tvDayName)
             val tvNum = itemView.findViewById<TextView>(R.id.tvDayNumber)
             tvName.text = dayNameFmt.format(cal.time)
             tvNum.text = dayNumFmt.format(cal.time)
 
-            pillViews.add(itemView)
             dayNumViews.add(tvNum)
             binding.llWeekDays.addView(itemView)
+
+            itemView.setOnClickListener {
+                selectedDayIndex = i
+                refreshWeekCircles()
+                viewModel.selectDate(dateKeys[i])
+            }
 
             cal.add(Calendar.DAY_OF_MONTH, 1)
         }
 
-        fun highlightDay(selectedIdx: Int) {
-            for (idx in 0 until 7) {
-                val selected = idx == selectedIdx
-                pillViews[idx].isSelected = selected
-                val colorRes = if (selected) R.color.primary_blue else R.color.text_primary
-                dayNumViews[idx].setTextColor(ContextCompat.getColor(this, colorRes))
+        refreshWeekCircles()
+        viewModel.selectDate(dateKeys[selectedDayIndex])
+    }
+
+    private fun refreshWeekCircles() {
+        for (idx in 0 until 7) {
+            val tvNum = dayNumViews[idx]
+            val isSelected = idx == selectedDayIndex
+            val isExamDay = dateKeys[idx] == examDateKey
+
+            tvNum.isSelected = isSelected
+            tvNum.isActivated = !isSelected && isExamDay
+
+            if (isSelected) {
+                tvNum.setTextColor(Color.WHITE)
+            } else {
+                tvNum.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
             }
-            viewModel.selectDate(dateKeys[selectedIdx])
         }
-
-        for (i in 0 until 7) {
-            pillViews[i].setOnClickListener { highlightDay(i) }
-        }
-
-        highlightDay(todayIndex)
     }
 
     private fun observeData() {
         viewModel.sessionsForSelectedDate.observe(this) { sessions ->
-            // 1. Show each study session card using a simple loop
             showSessionsList(sessions)
 
-            // 2. Update Today's Goal progress bar
             val totalMins = sessions.sumOf { it.durationMinutes }
             val completedMins = sessions.filter { it.isCompleted }.sumOf { it.durationMinutes }
 
@@ -118,17 +126,25 @@ class MainActivity : AppCompatActivity() {
 
         viewModel.examCountdown.observe(this) { countdown ->
             if (countdown != null) {
+                binding.cardCountdown.visibility = View.VISIBLE
                 val diffMillis = countdown.examDateMillis - System.currentTimeMillis()
                 val daysLeft = maxOf(0, TimeUnit.MILLISECONDS.toDays(diffMillis) + 1)
                 binding.tvDaysLeft.text = daysLeft.toString()
                 binding.tvExamTitle.text = "days until your ${countdown.subject} exam"
                 binding.tvExamDate.text = countdown.formattedDate
+
+                val keyFmt = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+                examDateKey = keyFmt.format(Date(countdown.examDateMillis))
+                refreshWeekCircles()
+            } else {
+                binding.cardCountdown.visibility = View.GONE
+                examDateKey = null
+                refreshWeekCircles()
             }
         }
     }
 
     private fun showSessionsList(sessions: List<StudySession>) {
-        // Clear old cards before drawing updated ones
         binding.llSessions.removeAllViews()
 
         for (session in sessions) {
@@ -172,7 +188,6 @@ class MainActivity : AppCompatActivity() {
                 viewModel.toggleSessionComplete(session)
             }
 
-            // Add the card onto the screen
             binding.llSessions.addView(card)
         }
     }

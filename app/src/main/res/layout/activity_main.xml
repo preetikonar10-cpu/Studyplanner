@@ -45,7 +45,6 @@
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <!-- Exam Countdown Card -->
             <LinearLayout
                 android:id="@+id/cardCountdown"
                 android:layout_width="match_parent"
@@ -55,7 +54,8 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingHorizontal="20dp"
-                android:paddingVertical="16dp">
+                android:paddingVertical="16dp"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/tvDaysLeft"
@@ -97,7 +97,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- 7-Day Circular/Capsule Strip -->
             <LinearLayout
                 android:id="@+id/llWeekDays"
                 android:layout_width="match_parent"
@@ -106,7 +105,6 @@
                 android:orientation="horizontal"
                 android:weightSum="7" />
 
-            <!-- Today's Goal Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -152,7 +150,6 @@
                     android:progressTint="@color/progress_green" />
             </LinearLayout>
 
-            <!-- Today's Sessions Header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -164,7 +161,6 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Simple LinearLayout replacing RecyclerView -->
             <LinearLayout
                 android:id="@+id/llSessions"
                 android:layout_width="match_parent"

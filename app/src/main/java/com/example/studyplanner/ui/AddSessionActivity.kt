@@ -3,14 +3,11 @@ package com.example.studyplanner.ui
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.example.studyplanner.R
 import com.example.studyplanner.data.model.ExamCountdown
 import com.example.studyplanner.data.model.StudySession
@@ -33,25 +30,11 @@ class AddSessionActivity : AppCompatActivity() {
         binding = ActivityAddSessionBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val pad = (20 * resources.displayMetrics.density).toInt()
-            v.setPadding(pad, bars.top + pad / 2, pad, bars.bottom + pad / 2)
-            insets
-        }
-
-        setupDropdown()
         setupDateAndTimePickers()
         setupChips()
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSavePlan.setOnClickListener { saveStudySession() }
-    }
-
-    private fun setupDropdown() {
-        val subjects = listOf("Maths", "Physics", "Programming", "Chemistry", "Biology", "English")
-        val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, subjects)
-        binding.actvSubject.setAdapter(adapter)
     }
 
     private fun setupDateAndTimePickers() {
@@ -90,7 +73,7 @@ class AddSessionActivity : AppCompatActivity() {
 
         binding.tvPickExamDate.setOnClickListener {
             val cal = Calendar.getInstance()
-            DatePickerDialog(
+            val picker = DatePickerDialog(
                 this,
                 { _, year, month, day ->
                     cal.set(year, month, day, 23, 59)
@@ -100,7 +83,10 @@ class AddSessionActivity : AppCompatActivity() {
                 cal.get(Calendar.YEAR),
                 cal.get(Calendar.MONTH),
                 cal.get(Calendar.DAY_OF_MONTH)
-            ).show()
+            )
+            // Block selecting past dates for the exam
+            picker.datePicker.minDate = System.currentTimeMillis() - 1000
+            picker.show()
         }
     }
 
@@ -148,7 +134,7 @@ class AddSessionActivity : AppCompatActivity() {
     }
 
     private fun saveStudySession() {
-        val subject = binding.actvSubject.text.toString().trim()
+        val subject = binding.etSubject.text.toString().trim()
         val topic = binding.etTopic.text.toString().trim()
 
         if (subject.isEmpty() || topic.isEmpty()) {
