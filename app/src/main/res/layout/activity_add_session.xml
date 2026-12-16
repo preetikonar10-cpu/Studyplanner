@@ -23,20 +23,22 @@
             android:id="@+id/btnBack"
             android:layout_width="36dp"
             android:layout_height="36dp"
+            android:fontFamily="sans-serif-black"
             android:gravity="center"
             android:text="&lt;"
             android:textColor="@color/text_primary"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
+        <!-- Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:fontFamily="serif"
+            android:fontFamily="sans-serif-black"
             android:text="Add Study Session"
             android:textColor="@color/text_primary"
-            android:textSize="21sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -55,20 +57,25 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.03"
                 android:text="Subject"
                 android:textColor="@color/text_primary"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
+            <!-- Body -->
             <EditText
                 android:id="@+id/etSubject"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_card"
+                android:fontFamily="sans-serif"
                 android:hint="e.g., Maths, Physics, History"
                 android:inputType="textCapWords"
                 android:paddingHorizontal="14dp"
@@ -76,21 +83,26 @@
                 android:textColorHint="@color/text_secondary"
                 android:textSize="15sp" />
 
+            <!-- Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.03"
                 android:text="Topic or chapter"
                 android:textColor="@color/text_primary"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
+            <!-- Body -->
             <EditText
                 android:id="@+id/etTopic"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_card"
+                android:fontFamily="sans-serif"
                 android:hint="e.g., Integration by Parts"
                 android:inputType="textCapSentences"
                 android:paddingHorizontal="14dp"
@@ -111,25 +123,30 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
+                    <!-- Label -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.03"
                         android:text="Date"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
+                    <!-- Body -->
                     <TextView
                         android:id="@+id/tvPickDate"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
                         android:layout_marginTop="6dp"
                         android:background="@drawable/bg_card"
+                        android:fontFamily="sans-serif"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="14dp"
                         android:text="Wed, 9 Dec"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
+                        android:textSize="15sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -139,35 +156,43 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
+                    <!-- Label -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.03"
                         android:text="Start time"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
+                    <!-- Body -->
                     <TextView
                         android:id="@+id/tvPickTime"
                         android:layout_width="match_parent"
                         android:layout_height="50dp"
                         android:layout_marginTop="6dp"
                         android:background="@drawable/bg_card"
+                        android:fontFamily="sans-serif"
                         android:gravity="center_vertical"
                         android:paddingHorizontal="14dp"
                         android:text="4:00 PM"
                         android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
+                        android:textSize="15sp" />
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.03"
                 android:text="Duration"
                 android:textColor="@color/text_primary"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -183,9 +208,11 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_pill_selector"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:text="30 min"
                     android:textColor="@color/text_primary"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -195,9 +222,11 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_pill_selector"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:text="45 min"
                     android:textColor="@color/text_primary"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -206,19 +235,24 @@
                     android:layout_height="44dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_pill_selector"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:text="60 min"
                     android:textColor="@color/text_primary"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.03"
                 android:text="Type"
                 android:textColor="@color/text_primary"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -234,9 +268,11 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_pill_selector"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:text="New topic"
                     android:textColor="@color/text_primary"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -246,9 +282,11 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_pill_selector"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:text="Revision"
                     android:textColor="@color/text_primary"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -257,44 +295,54 @@
                     android:layout_height="44dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_pill_selector"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
                     android:text="Assignment"
                     android:textColor="@color/text_primary"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- Label -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.03"
                 android:text="Exam date (optional)"
                 android:textColor="@color/text_primary"
-                android:textSize="14sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
+            <!-- Body -->
             <TextView
                 android:id="@+id/tvPickExamDate"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_card"
+                android:fontFamily="sans-serif"
                 android:gravity="center_vertical"
                 android:hint="Select exam date"
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_secondary"
-                android:textSize="14sp" />
+                android:textSize="15sp" />
 
+            <!-- Caption -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                android:fontFamily="sans-serif"
                 android:text="This also sets the countdown on your Home screen."
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
     </ScrollView>
 
+    <!-- Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSavePlan"
         android:layout_width="0dp"

@@ -24,25 +24,28 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <!-- Label -->
             <TextView
                 android:id="@+id/tvCurrentDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.08"
+                android:letterSpacing="0.06"
                 android:text="TUESDAY, 8 DECEMBER"
                 android:textColor="@color/text_secondary"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
+            <!-- Display -->
             <TextView
                 android:id="@+id/tvGreeting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:fontFamily="serif"
+                android:fontFamily="sans-serif-black"
                 android:text="Good morning"
                 android:textColor="@color/text_primary"
-                android:textSize="24sp"
+                android:textSize="28sp"
                 android:textStyle="bold" />
 
             <!-- Exam Countdown Card (Hidden until user sets an exam date) -->
@@ -58,15 +61,16 @@
                 android:paddingVertical="16dp"
                 android:visibility="gone">
 
+                <!-- Display Number -->
                 <TextView
                     android:id="@+id/tvDaysLeft"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="serif"
+                    android:fontFamily="sans-serif-black"
                     android:includeFontPadding="false"
                     android:text="5"
                     android:textColor="@color/primary_blue"
-                    android:textSize="42sp"
+                    android:textSize="40sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -76,6 +80,7 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
+                    <!-- Body (Bold) -->
                     <TextView
                         android:id="@+id/tvExamTitle"
                         android:layout_width="wrap_content"
@@ -86,6 +91,7 @@
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
+                    <!-- Caption -->
                     <TextView
                         android:id="@+id/tvExamDate"
                         android:layout_width="wrap_content"
@@ -94,7 +100,7 @@
                         android:fontFamily="sans-serif"
                         android:text="Sunday, 13 December"
                         android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
+                        android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -121,6 +127,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
+                    <!-- Caption -->
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -128,8 +135,9 @@
                         android:fontFamily="sans-serif"
                         android:text="Today's goal"
                         android:textColor="@color/text_secondary"
-                        android:textSize="13sp" />
+                        android:textSize="12sp" />
 
+                    <!-- Label -->
                     <TextView
                         android:id="@+id/tvGoalProgress"
                         android:layout_width="wrap_content"
@@ -137,7 +145,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:text="0 of 0 hours completed"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -153,16 +161,16 @@
                     android:progressTint="@color/progress_green" />
             </LinearLayout>
 
-            <!-- Today's Sessions Header -->
+            <!-- Heading -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="12dp"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif-black"
                 android:text="Today's sessions"
                 android:textColor="@color/text_primary"
-                android:textSize="16sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <!-- Simple LinearLayout for Sessions -->
@@ -174,6 +182,7 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddSession"
         android:layout_width="0dp"
