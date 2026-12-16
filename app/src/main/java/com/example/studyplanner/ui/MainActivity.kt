@@ -148,47 +148,37 @@ class MainActivity : AppCompatActivity() {
         binding.llSessions.removeAllViews()
 
         for (session in sessions) {
-            val card = layoutInflater.inflate(R.layout.item_study_session, binding.llSessions, false)
+            val row = layoutInflater.inflate(R.layout.item_study_session, binding.llSessions, false)
 
-            val tvSubject = card.findViewById<TextView>(R.id.tvSubject)
-            val tvTypeBadge = card.findViewById<TextView>(R.id.tvTypeBadge)
-            val tvTopic = card.findViewById<TextView>(R.id.tvTopic)
-            val tvDuration = card.findViewById<TextView>(R.id.tvDuration)
-            val tvTimeRange = card.findViewById<TextView>(R.id.tvTimeRange)
-            val cbCompleted = card.findViewById<CheckBox>(R.id.cbCompleted)
+            val tvSubjectAndType = row.findViewById<TextView>(R.id.tvSubjectAndType)
+            val tvTopic = row.findViewById<TextView>(R.id.tvTopic)
+            val tvDuration = row.findViewById<TextView>(R.id.tvDuration)
+            val tvTimeRange = row.findViewById<TextView>(R.id.tvTimeRange)
+            val cbCompleted = row.findViewById<CheckBox>(R.id.cbCompleted)
 
-            tvSubject.text = session.subject.uppercase()
+            tvSubjectAndType.text = "${session.subject.uppercase()} · ${session.type.uppercase()}"
             tvTopic.text = session.topic
             tvDuration.text = "${session.durationMinutes} min"
             tvTimeRange.text = session.timeRange
-            tvTypeBadge.text = session.type.uppercase()
 
-            when (session.type.uppercase()) {
-                "REVISION" -> {
-                    tvTypeBadge.backgroundTintList = ContextCompat.getColorStateList(this, R.color.badge_rev_bg)
-                    tvTypeBadge.setTextColor(ContextCompat.getColor(this, R.color.badge_rev_text))
-                }
-                "ASSIGNMENT" -> {
-                    tvTypeBadge.backgroundTintList = ContextCompat.getColorStateList(this, R.color.badge_ass_bg)
-                    tvTypeBadge.setTextColor(ContextCompat.getColor(this, R.color.badge_ass_text))
-                }
-                else -> {
-                    tvTypeBadge.backgroundTintList = ContextCompat.getColorStateList(this, R.color.badge_new_bg)
-                    tvTypeBadge.setTextColor(ContextCompat.getColor(this, R.color.badge_new_text))
-                }
+            val headerColor = when (session.type.uppercase()) {
+                "REVISION" -> Color.parseColor("#00AE17")     // Green
+                "ASSIGNMENT" -> Color.parseColor("#C084FC")   // Soft Purple
+                else -> Color.parseColor("#FF6C00")           // Orange
             }
+            tvSubjectAndType.setTextColor(headerColor)
 
             cbCompleted.isChecked = session.isCompleted
             if (session.isCompleted) {
                 tvTopic.paintFlags = tvTopic.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-                card.alpha = 0.65f
+                tvTopic.setTextColor(Color.parseColor("#7D7D7D"))
             }
 
             cbCompleted.setOnCheckedChangeListener { _, _ ->
                 viewModel.toggleSessionComplete(session)
             }
 
-            binding.llSessions.addView(card)
+            binding.llSessions.addView(row)
         }
     }
 

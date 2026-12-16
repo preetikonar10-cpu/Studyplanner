@@ -24,7 +24,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Label -->
             <TextView
                 android:id="@+id/tvCurrentDate"
                 android:layout_width="wrap_content"
@@ -36,7 +35,6 @@
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <!-- Display -->
             <TextView
                 android:id="@+id/tvGreeting"
                 android:layout_width="wrap_content"
@@ -48,20 +46,20 @@
                 android:textSize="28sp"
                 android:textStyle="bold" />
 
-            <!-- Exam Countdown Card (Hidden until user sets an exam date) -->
+            <!-- Exam Countdown Card (Dark Burnt Orange #6E3200 + White Number) -->
             <LinearLayout
                 android:id="@+id/cardCountdown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:background="@drawable/bg_card"
+                android:backgroundTint="#6E3200"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="20dp"
-                android:paddingVertical="16dp"
+                android:paddingHorizontal="22dp"
+                android:paddingVertical="18dp"
                 android:visibility="gone">
 
-                <!-- Display Number -->
                 <TextView
                     android:id="@+id/tvDaysLeft"
                     android:layout_width="wrap_content"
@@ -69,29 +67,27 @@
                     android:fontFamily="sans-serif-black"
                     android:includeFontPadding="false"
                     android:text="5"
-                    android:textColor="@color/primary_blue"
-                    android:textSize="40sp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="42sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="18dp"
+                    android:layout_marginStart="20dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
-                    <!-- Body (Bold) -->
                     <TextView
                         android:id="@+id/tvExamTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
                         android:text="days until your Maths exam"
-                        android:textColor="@color/text_primary"
+                        android:textColor="#FFFFFF"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
-                    <!-- Caption -->
                     <TextView
                         android:id="@+id/tvExamDate"
                         android:layout_width="wrap_content"
@@ -99,8 +95,8 @@
                         android:layout_marginTop="3dp"
                         android:fontFamily="sans-serif"
                         android:text="Sunday, 13 December"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:textColor="#D4B499"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -109,44 +105,41 @@
                 android:id="@+id/llWeekDays"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="18dp"
                 android:orientation="horizontal"
                 android:weightSum="7" />
 
-            <!-- Today's Goal Card -->
+            <!-- Cardless Today's Goal Progress Bar -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_card"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_marginTop="20dp"
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <!-- Caption -->
                     <TextView
+                        android:id="@+id/tvGoalProgress"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif"
-                        android:text="Today's goal"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-
-                    <!-- Label -->
-                    <TextView
-                        android:id="@+id/tvGoalProgress"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
                         android:fontFamily="sans-serif-medium"
                         android:text="0 of 0 hours completed"
-                        android:textColor="@color/text_primary"
-                        android:textSize="12sp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="Today's goal"
+                        android:textColor="#7D7D7D"
+                        android:textSize="13sp" />
                 </LinearLayout>
 
                 <ProgressBar
@@ -157,32 +150,38 @@
                     android:layout_marginTop="10dp"
                     android:max="100"
                     android:progress="0"
-                    android:progressBackgroundTint="#333333"
-                    android:progressTint="@color/progress_green" />
+                    android:progressBackgroundTint="#262626"
+                    android:progressTint="#00AE17" />
             </LinearLayout>
 
-            <!-- Heading -->
+            <!-- Today's Sessions Header -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
                 android:fontFamily="sans-serif-black"
                 android:text="Today's sessions"
                 android:textColor="@color/text_primary"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <!-- Simple LinearLayout for Sessions -->
+            <!-- Flat Divider List for Sessions -->
             <LinearLayout
                 android:id="@+id/llSessions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
+
+            <!-- Bottom Thin Divider Line -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.8dp"
+                android:alpha="0.25"
+                android:background="#E8E8E8" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddSession"
         android:layout_width="0dp"
