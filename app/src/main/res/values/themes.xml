@@ -1,7 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.StudyPlanner" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
-        <item name="android:statusBarColor">@color/bg_screen</item>
+        <item name="android:windowBackground">#11100E</item>
+        <item name="android:colorBackground">#11100E</item>
+        <item name="android:statusBarColor">#11100E</item>
+        <item name="android:navigationBarColor">#11100E</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
     </style>
 </resources>
