@@ -21,7 +21,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -46,9 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.studyplanner.model.SessionType
 import com.example.studyplanner.model.StudySession
+import com.example.studyplanner.model.firstYearSubjects
 import com.example.studyplanner.ui.theme.AccentOrange
 import com.example.studyplanner.ui.theme.BgBlack
-import com.example.studyplanner.ui.theme.BorderGrey
 import com.example.studyplanner.ui.theme.SelectedChipBg
 import com.example.studyplanner.ui.theme.SurfaceDark
 import com.example.studyplanner.ui.theme.TextMuted
@@ -62,13 +65,14 @@ import java.util.Locale
 @Composable
 fun AddSessionScreen(
     initialDate: LocalDate,
-    initialExamDate: LocalDate,
+    initialExamDate: LocalDate?,
     onBackClick: () -> Unit,
     onSaveSession: (session: StudySession, updatedExamDate: LocalDate?) -> Unit
 ) {
     val context = LocalContext.current
 
-    var subject by remember { mutableStateOf("") }
+    var selectedSubject by remember { mutableStateOf("") }
+    var subjectMenuExpanded by remember { mutableStateOf(false) }
     var topic by remember { mutableStateOf("") }
     var selectedDate by remember { mutableStateOf(initialDate) }
     var selectedTime by remember { mutableStateOf(LocalTime.of(18, 1)) }
@@ -138,17 +142,16 @@ fun AddSessionScreen(
             ) {
                 Button(
                     onClick = {
-                        val trimmedSubject = subject.trim()
                         val trimmedTopic = topic.trim()
 
-                        if (trimmedSubject.isEmpty() || trimmedTopic.isEmpty()) {
-                            errorMessage = "Please fill in both Subject and Topic before saving."
+                        if (selectedSubject.isEmpty() || trimmedTopic.isEmpty()) {
+                            errorMessage = "Please select a Subject and enter a Topic before saving."
                             return@Button
                         }
 
                         val newSession = StudySession(
                             id = System.currentTimeMillis(),
-                            subject = trimmedSubject,
+                            subject = selectedSubject,
                             topic = trimmedTopic,
                             date = selectedDate,
                             startTime = selectedTime,
@@ -184,17 +187,62 @@ fun AddSessionScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            // Subject Input
+            // Subject Dropdown Selector
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 FieldLabel("Subject")
-                DarkOutlinedInput(
-                    value = subject,
-                    onValueChange = {
-                        subject = it
-                        errorMessage = null
-                    },
-                    placeholder = "e.g., Maths, Physics, History"
-                )
+                ExposedDropdownMenuBox(
+                    expanded = subjectMenuExpanded,
+                    onExpandedChange = { subjectMenuExpanded = !subjectMenuExpanded }
+                ) {
+                    OutlinedTextField(
+                        value = selectedSubject,
+                        onValueChange = {},
+                        readOnly = true,
+                        placeholder = { Text(text = "Select a subject", color = TextMuted) },
+                        trailingIcon = {
+                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = subjectMenuExpanded)
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor(),
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = SurfaceDark,
+                            unfocusedContainerColor = SurfaceDark,
+                            focusedBorderColor = AccentOrange,
+                            unfocusedBorderColor = TextWhite.copy(alpha = 0.7f),
+                            focusedTextColor = TextWhite,
+                            unfocusedTextColor = TextWhite,
+                            focusedTrailingIconColor = AccentOrange,
+                            unfocusedTrailingIconColor = TextMuted
+                        )
+                    )
+
+                    ExposedDropdownMenu(
+                        expanded = subjectMenuExpanded,
+                        onDismissRequest = { subjectMenuExpanded = false },
+                        containerColor = SurfaceDark
+                    ) {
+                        firstYearSubjects.forEach { subjectOption ->
+                            val isSelected = subjectOption == selectedSubject
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = subjectOption,
+                                        color = if (isSelected) AccentOrange else TextWhite,
+                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                                    )
+                                },
+                                onClick = {
+                                    selectedSubject = subjectOption
+                                    subjectMenuExpanded = false
+                                    errorMessage = null
+                                }
+                            )
+                        }
+                    }
+                }
             }
 
             // Topic Input
@@ -286,7 +334,9 @@ fun AddSessionScreen(
                 DarkPickerBox(
                     text = examDate?.format(dateFormatter) ?: "Select exam date",
                     isPlaceholder = examDate == null,
-                    onClick = { showDatePicker(examDate ?: initialExamDate) { examDate = it } }
+                    onClick = {
+                        showDatePicker(examDate ?: initialExamDate ?: selectedDate) { examDate = it }
+                    }
                 )
                 Text(
                     text = "This also sets the countdown on your Home screen.",

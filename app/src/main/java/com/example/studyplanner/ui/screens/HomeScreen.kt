@@ -16,20 +16,30 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,12 +73,45 @@ fun HomeScreen(
     onToggleSessionCompleted: (Long) -> Unit,
     onAddSessionClick: () -> Unit
 ) {
-    val weekStart = uiState.selectedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
-    val weekDays = (0L..6L).map { weekStart.plusDays(it) }
+    val anchorDate = remember { uiState.selectedDate }
+    val allDates = remember(anchorDate, uiState.selectedDate) {
+        val minDate = minOf(anchorDate.minusDays(30), uiState.selectedDate.minusDays(7))
+        val maxDate = maxOf(anchorDate.plusDays(120), uiState.selectedDate.plusDays(30))
+        val totalDays = ChronoUnit.DAYS.between(minDate, maxDate).toInt()
+        (0..totalDays).map { minDate.plusDays(it.toLong()) }
+    }
+    val initialWeekStart = remember(anchorDate) {
+        anchorDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+    }
+    val initialIndex = remember(allDates, initialWeekStart) {
+        allDates.indexOf(initialWeekStart).coerceAtLeast(0)
+    }
+    val dateStripState = rememberLazyListState(initialFirstVisibleItemIndex = initialIndex)
+
+    LaunchedEffect(uiState.selectedDate, allDates) {
+        val selectedIndex = allDates.indexOf(uiState.selectedDate)
+        if (selectedIndex >= 0) {
+            val visibleIndices = dateStripState.layoutInfo.visibleItemsInfo.map { it.index }
+            if (selectedIndex !in visibleIndices) {
+                val weekStart = uiState.selectedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                val targetIndex = allDates.indexOf(weekStart).coerceAtLeast(0)
+                dateStripState.animateScrollToItem(targetIndex)
+            }
+        }
+    }
 
     val headerDateFormatter = DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.ENGLISH)
     val examDateFormatter = DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.ENGLISH)
-    val daysUntilExam = ChronoUnit.DAYS.between(uiState.selectedDate, uiState.examDate).coerceAtLeast(0)
+    val monthYearFormatter = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH)
+    val visibleMonthText by remember(allDates) {
+        derivedStateOf {
+            val firstDate = allDates.getOrNull(dateStripState.firstVisibleItemIndex) ?: uiState.selectedDate
+            firstDate.format(monthYearFormatter)
+        }
+    }
+    val daysUntilExam = uiState.examDate?.let {
+        ChronoUnit.DAYS.between(uiState.selectedDate, it).coerceAtLeast(0)
+    }
 
     Scaffold(
         containerColor = BgBlack,
@@ -123,7 +166,7 @@ fun HomeScreen(
                         letterSpacing = 0.8.sp
                     )
                     Text(
-                        text = "Good morning",
+                        text = "Hello Saumitra",
                         color = TextWhite,
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold
@@ -131,78 +174,132 @@ fun HomeScreen(
                 }
             }
 
-            // Exam Countdown Card (Warm Dark Brown)
-            item {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(CountdownCardBg)
-                        .padding(horizontal = 22.dp, vertical = 20.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(18.dp)
+            // Exam Countdown Card (shown only when an exam date is set)
+            val currentExamDate = uiState.examDate
+            if (currentExamDate != null && daysUntilExam != null) {
+                item {
+                    val examLabel = uiState.examSubject?.takeIf { it.isNotBlank() }
+                        ?.let { "days until your $it exam" }
+                        ?: "days until your exam"
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(CountdownCardBg)
+                            .padding(horizontal = 22.dp, vertical = 20.dp)
                     ) {
-                        Text(
-                            text = daysUntilExam.toString(),
-                            color = TextWhite,
-                            fontSize = 44.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(18.dp)
+                        ) {
                             Text(
-                                text = "days until your ${uiState.examSubject} exam",
+                                text = daysUntilExam.toString(),
                                 color = TextWhite,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.SemiBold
+                                fontSize = 44.sp,
+                                fontWeight = FontWeight.Bold
                             )
-                            Text(
-                                text = uiState.examDate.format(examDateFormatter),
-                                color = Color(0xFFD6C2B2),
-                                fontSize = 14.sp
-                            )
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = examLabel,
+                                    color = TextWhite,
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = currentExamDate.format(examDateFormatter),
+                                    color = Color(0xFFD6C2B2),
+                                    fontSize = 14.sp
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            // Horizontal Mon-Sun Week Strip
+            // Scrollable Calendar Strip (past & future dates)
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    weekDays.forEach { date ->
-                        val isSelected = date == uiState.selectedDate
-                        val dayLabel = date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = visibleMonthText,
+                            color = TextMuted,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(
+                                onClick = { onDateSelected(uiState.selectedDate.minusDays(7)) },
+                                modifier = Modifier.size(32.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                                    contentDescription = "Previous week",
+                                    tint = TextMuted
+                                )
+                            }
+                            IconButton(
+                                onClick = { onDateSelected(uiState.selectedDate.plusDays(7)) },
+                                modifier = Modifier.size(32.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = "Next week",
+                                    tint = TextMuted
+                                )
+                            }
+                        }
+                    }
 
-                        Column(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickable { onDateSelected(date) }
-                                .padding(horizontal = 4.dp, vertical = 4.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Text(
-                                text = dayLabel,
-                                color = TextMuted,
-                                fontSize = 13.sp
-                            )
-                            Box(
+                    LazyRow(
+                        state = dateStripState,
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        items(
+                            items = allDates,
+                            key = { it.toEpochDay() }
+                        ) { date ->
+                            val isSelected = date == uiState.selectedDate
+                            val isExamDay = uiState.examDate != null && date == uiState.examDate
+                            val dayLabel = date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
+
+                            Column(
                                 modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(CircleShape)
-                                    .background(if (isSelected) AccentOrange else Color.Transparent),
-                                contentAlignment = Alignment.Center
+                                    .width(46.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable { onDateSelected(date) }
+                                    .padding(vertical = 4.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(
-                                    text = date.dayOfMonth.toString(),
-                                    color = TextWhite,
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Bold
+                                    text = dayLabel,
+                                    color = if (isSelected) AccentOrange else TextMuted,
+                                    fontSize = 13.sp
                                 )
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .background(if (isSelected) AccentOrange else Color.Transparent)
+                                        .border(
+                                            width = if (!isSelected && isExamDay) 1.5.dp else 0.dp,
+                                            color = if (!isSelected && isExamDay) AccentOrange else Color.Transparent,
+                                            shape = CircleShape
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = date.dayOfMonth.toString(),
+                                        color = TextWhite,
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
                             }
                         }
                     }

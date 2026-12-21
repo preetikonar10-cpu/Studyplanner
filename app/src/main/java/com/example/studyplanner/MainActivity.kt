@@ -6,16 +6,21 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.example.studyplanner.model.StudyPlannerUiState
+import com.example.studyplanner.ui.StudyViewModel
 import com.example.studyplanner.ui.screens.AddSessionScreen
 import com.example.studyplanner.ui.screens.HomeScreen
 import com.example.studyplanner.ui.theme.StudyPlannerTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val viewModel: StudyViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val systemBarColor = 0xFF11100E.toInt()
@@ -25,7 +30,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             StudyPlannerTheme {
-                var uiState by remember { mutableStateOf(StudyPlannerUiState()) }
+                val uiState by viewModel.uiState.collectAsState()
                 var showAddSession by remember { mutableStateOf(false) }
 
                 if (showAddSession) {
@@ -37,11 +42,7 @@ class MainActivity : ComponentActivity() {
                         initialExamDate = uiState.examDate,
                         onBackClick = { showAddSession = false },
                         onSaveSession = { newSession, updatedExamDate ->
-                            uiState = uiState.copy(
-                                selectedDate = newSession.date,
-                                examDate = updatedExamDate ?: uiState.examDate,
-                                sessions = uiState.sessions + newSession
-                            )
+                            viewModel.saveSession(newSession, updatedExamDate)
                             showAddSession = false
                         }
                     )
@@ -49,23 +50,20 @@ class MainActivity : ComponentActivity() {
                     HomeScreen(
                         uiState = uiState,
                         onDateSelected = { selectedDate ->
-                            uiState = uiState.copy(selectedDate = selectedDate)
+                            viewModel.selectDate(selectedDate)
                         },
                         onToggleSessionCompleted = { sessionId ->
-                            uiState = uiState.copy(
-                                sessions = uiState.sessions.map { session ->
-                                    if (session.id == sessionId) {
-                                        session.copy(isCompleted = !session.isCompleted)
-                                    } else {
-                                        session
-                                    }
-                                }
-                            )
+                            viewModel.toggleSessionCompleteById(sessionId)
                         },
                         onAddSessionClick = { showAddSession = true }
                     )
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshForToday()
     }
 }

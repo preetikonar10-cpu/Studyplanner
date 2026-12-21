@@ -4,6 +4,21 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
+val firstYearSubjects: List<String> = listOf(
+    "Engineering Mathematics I",
+    "Engineering Mathematics II",
+    "Engineering Physics I",
+    "Engineering Physics II",
+    "Engineering Chemistry I",
+    "Engineering Chemistry II",
+    "Engineering Mechanics",
+    "Basic Electrical Engineering",
+    "C Programming",
+    "Python Programming",
+    "Engineering Graphics",
+    "Professional Communication & Ethics"
+)
+
 enum class SessionType(val label: String) {
     NEW_TOPIC("NEW TOPIC"),
     REVISION("REVISION"),
@@ -29,10 +44,10 @@ data class StudySession(
 }
 
 data class StudyPlannerUiState(
-    val selectedDate: LocalDate = LocalDate.of(2026, 12, 16),
-    val examSubject: String = "Physics",
-    val examDate: LocalDate = LocalDate.of(2026, 12, 22),
-    val sessions: List<StudySession> = sampleSessions()
+    val selectedDate: LocalDate = LocalDate.now(),
+    val examSubject: String? = null,
+    val examDate: LocalDate? = null,
+    val sessions: List<StudySession> = emptyList()
 ) {
     val sessionsForSelectedDate: List<StudySession>
         get() = sessions.filter { it.date == selectedDate }
@@ -46,30 +61,4 @@ data class StudyPlannerUiState(
     val progressFraction: Float
         get() = if (totalMinutesToday == 0) 0f
         else completedMinutesToday.toFloat() / totalMinutesToday.toFloat()
-}
-
-fun sampleSessions(): List<StudySession> {
-    val defaultDate = LocalDate.of(2026, 12, 16)
-    return listOf(
-        StudySession(
-            id = 1L,
-            subject = "C Programming",
-            topic = "Arrays",
-            date = defaultDate,
-            startTime = LocalTime.of(16, 54),
-            durationMinutes = 60,
-            type = SessionType.NEW_TOPIC,
-            isCompleted = true
-        ),
-        StudySession(
-            id = 2L,
-            subject = "Physics",
-            topic = "Electric",
-            date = defaultDate,
-            startTime = LocalTime.of(17, 14),
-            durationMinutes = 60,
-            type = SessionType.NEW_TOPIC,
-            isCompleted = true
-        )
-    )
 }
